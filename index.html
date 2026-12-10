@@ -48,7 +48,7 @@
         <p class="hero-copy">I design and build websites and digital products.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore my work <span>↓</span></a>
-          <button type="button" class="button button-quiet" onclick="openLeadModal()">Free Project Guide <span>↗</span></button>
+          <a class="button button-quiet" href="#contact">Get in touch <span>↗</span></a>
         </div>
         <p class="hero-note">Independent creative · Based anywhere</p>
       </div>
@@ -118,9 +118,6 @@
           <a class="button button-quiet" href="https://mail.google.com/mail/?view=cm&fs=1&to=alikhan176017601760@gmail.com&su=Project%20Inquiry&body=Hi%20Ali,%20I%20want%20to%20connect%20with%20you." target="_blank" rel="noopener">
             Send Email <span>✉</span>
           </a>
-          <button type="button" class="button button-quiet" onclick="openLeadModal()">
-            Get Pricing & Case Study PDF <span>↓</span>
-          </button>
         </div>
       </div>
     </section>
@@ -137,34 +134,6 @@
     </div>
   </footer>
 
-  <!-- Lead Magnet Email Capture Popup -->
-  <div class="lead-modal" id="leadModal" aria-hidden="true">
-    <div class="lead-box">
-      <button type="button" class="lead-close" onclick="closeLeadModal()" aria-label="Close">×</button>
-      <h3>Get My 2026 Portfolio & Pricing Guide</h3>
-      <p>Enter your email below to unlock the PDF and receive updates on availability.</p>
-      <form id="leadForm" action="https://formsubmit.co/alikhan176017601760@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New Portfolio Guide Download Lead!">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="visitor_name" placeholder="Your Name" required>
-        <input type="email" name="visitor_email" placeholder="Your Gmail / Email" required>
-        <button type="submit" class="button button-primary" style="width:100%; justify-content:center;">Unlock & Download PDF ↗</button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    function openLeadModal() {
-      document.getElementById('leadModal').classList.add('active');
-    }
-    function closeLeadModal() {
-      document.getElementById('leadModal').classList.remove('active');
-    }
-    window.addEventListener('click', function(e) {
-      const modal = document.getElementById('leadModal');
-      if (e.target === modal) closeLeadModal();
-    });
-  </script>
   <script src="script.js" defer></script>
 </body>
 </html>
