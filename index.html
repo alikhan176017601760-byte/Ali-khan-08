@@ -14,6 +14,41 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "XXXXXXXXXX");
   </script>
+  <script>
+    function openLeadModal() {
+      document.getElementById('leadModal').classList.add('active');
+    }
+    function closeLeadModal() {
+      document.getElementById('leadModal').classList.remove('active');
+    }
+    window.addEventListener('click', function(e) {
+      const modal = document.getElementById('leadModal');
+      if (e.target === modal) closeLeadModal();
+    });
+
+    document.getElementById('leadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const form = this;
+      const downloadArea = document.getElementById('downloadArea');
+      const pdfLink = document.getElementById('pdfDownloadLink');
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).finally(function() {
+        form.style.display = 'none';
+        downloadArea.style.display = 'block';
+        // Automatic download trigger
+        const a = document.createElement('a');
+        a.href = pdfLink.getAttribute('href');
+        a.download = pdfLink.getAttribute('download') || 'guide.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+    });
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -134,6 +169,12 @@
       <h3>Get My 2026 Portfolio & Pricing Guide</h3>
       <p>Enter your email below to unlock the PDF and receive updates on availability.</p>
       <form id="leadForm" action="https://formsubmit.co/alikhan176017601760@gmail.com" method="POST">
+        <div id="downloadArea" style="display: none; margin-top: 1.2rem; text-align: center;">
+        <p style="color: #9ef01a; margin-bottom: 0.8rem;">Email received! Your guide is ready:</p>
+        <a id="pdfDownloadLink" href="ali khan 08.pdf" download="Ali-Khan-2026-Guide.pdf" class="button button-primary" style="width: 100%; justify-content: center;">
+          Download PDF Now ↓
+        </a>
+      </div>
         <input type="hidden" name="_subject" value="New Portfolio Guide Download Lead!">
         <input type="hidden" name="_captcha" value="false">
         <input type="text" name="visitor_name" placeholder="Your Name" required>
@@ -154,6 +195,7 @@
       const modal = document.getElementById('leadModal');
       if (e.target === modal) closeLeadModal();
     });
+    
   </script>
   <script src="script.js" defer></script>
 </body>
